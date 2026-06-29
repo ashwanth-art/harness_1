@@ -1,0 +1,8 @@
+.env
+venv/
+__pycache__/
+.pytest_cache/
+ci_logs.txt
+ai_failure_report.md
+latest_result.txt
+last_run_time.txt

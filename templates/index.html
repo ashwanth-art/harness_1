@@ -1,0 +1,111 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Harness AI CI Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page">
+
+    <header class="hero">
+        <div>
+            <p class="badge">Harness + Groq AI + Flask</p>
+            <h1>Dynamic AI CI Failure Analyzer</h1>
+            <p class="subtitle">
+                Run test analysis directly from the dashboard, capture CI logs,
+                and generate AI-powered root-cause reports in real time.
+            </p>
+
+            <a href="/run-analysis" class="run-btn">Run CI Analysis</a>
+        </div>
+
+        <div class="status-card">
+            <span class="status-dot 
+                {% if result.status == 'PASSED' %}green{% elif result.status == 'FAILED' %}red{% else %}gray{% endif %}
+            "></span>
+
+            <h3>Latest Status</h3>
+            <p class="
+                {% if result.status == 'PASSED' %}success-text
+                {% elif result.status == 'FAILED' %}error-text
+                {% else %}neutral-text
+                {% endif %}
+            ">
+                {{ result.status }}
+            </p>
+
+            {% if result.run_time %}
+                <small>Last run: {{ result.run_time }}</small>
+            {% endif %}
+        </div>
+    </header>
+
+    <section class="cards">
+        <div class="card">
+            <h2>1. Trigger</h2>
+            <p>User clicks the Run CI Analysis button.</p>
+        </div>
+
+        <div class="card">
+            <h2>2. Pytest</h2>
+            <p>Backend runs test cases dynamically.</p>
+        </div>
+
+        <div class="card">
+            <h2>3. Logs</h2>
+            <p>Test output is captured into CI logs.</p>
+        </div>
+
+        <div class="card">
+            <h2>4. Groq AI</h2>
+            <p>If tests fail, Groq creates a fix report.</p>
+        </div>
+    </section>
+
+    <section class="workflow">
+        <h2>Real-Time Workflow</h2>
+        <div class="flow">
+            <span>UI Button</span>
+            <span>→</span>
+            <span>Flask Backend</span>
+            <span>→</span>
+            <span>Pytest</span>
+            <span>→</span>
+            <span>Groq AI</span>
+            <span>→</span>
+            <span>Dashboard Result</span>
+        </div>
+    </section>
+
+    <section class="report-grid">
+
+        <div class="report">
+            <h2>CI Logs</h2>
+            {% if result.logs %}
+                <pre>{{ result.logs }}</pre>
+            {% else %}
+                <div class="empty-report">
+                    <p>No logs yet. Click Run CI Analysis.</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="report">
+            <h2>AI Failure Report</h2>
+            {% if result.report %}
+                <pre>{{ result.report }}</pre>
+            {% else %}
+                <div class="empty-report">
+                    <p>No AI report yet.</p>
+                </div>
+            {% endif %}
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

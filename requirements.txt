@@ -1,0 +1,4 @@
+flask
+pytest
+groq
+python-dotenv
